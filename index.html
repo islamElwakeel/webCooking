@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4a2c1d">
 <title>مطبخ بالهنا</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="images/avatar.jpg"><link rel="apple-touch-icon" href="images/avatar.jpg">
+<link rel="icon" href="images/team.jpg"><link rel="apple-touch-icon" href="images/team.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;600&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,7 +39,7 @@ const updateCount = () => { const n = cart.get().reduce((a, l) => a + l.qty, 0);
 
 function menu() {
   const list = items.filter(x => !x.hidden && (filter === 'الكل' || x.type === filter));
-  view.innerHTML = `<div class="brand"><img src="images/avatar.jpg" alt=""><div><h1>مطبخ <b>بالهنا</b> ♥</h1><p>من قلبي لبيتك</p></div></div>
+  view.innerHTML = `<div class="brand"><img src="images/team.jpg" alt=""><div><h1>مطبخ <b>بالهنا</b> ♥</h1><p>من قلبي لبيتك</p></div></div>
     <div class="perks"><span>🏠 أطباق منزلية</span><span>🥩 لحمة بلدي ١٠٠٪</span><span>🐔 فراخ فريش</span><span>🌿 مكونات طازجة</span><span>♥ مطبخ نظيف</span><span>🍽 للعائلات والعزومات</span></div>
     <p class="mut">كل الأكل بيتعمل مخصوص ليك، الأطباق بتتطلب قبلها بيوم، والسندوتشات بتجهز خلال ساعتين</p>
     <div class="chips">${['الكل', ...Object.keys(TYPES)].map(t => `<button class="chip ${t === filter ? 'on' : ''}" data-f="${t}">${TYPES[t] || t}</button>`).join('')}</div>
