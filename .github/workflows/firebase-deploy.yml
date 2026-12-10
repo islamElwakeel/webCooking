@@ -1,0 +1,19 @@
+# Deploys the site to Firebase Hosting on every push to this branch.
+# Needs the repo secret FIREBASE_SERVICE_ACCOUNT (see README).
+name: Deploy to Firebase
+on:
+  push:
+    branches: [claude/eager-mayer-1iz8gq]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node test.mjs
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: matbakh-belhana
+          channelId: live

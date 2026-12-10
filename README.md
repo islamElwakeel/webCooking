@@ -12,13 +12,18 @@ python3 -m http.server 8000
 ```
 وافتح http://localhost:8000. من غير Firebase التطبيق بيشتغل "وضع تجربة" والأصناف بتتحفظ على الجهاز ده بس.
 
-## تشغيله أونلاين (Firebase، مجاني)
-1. اعمل مشروع على https://console.firebase.google.com
-2. فعّل **Firestore Database** و**Authentication > Email/Password**، وضيف حسابك (إيميل وباسورد) من Users.
-3. من Project settings > Your apps اعمل Web app وانسخ الـ config في `FIREBASE_CONFIG` جوه `config.js`.
-4. انسخ محتوى `firestore.rules` في Firestore > Rules وحط إيميلك مكان `ADMIN_EMAIL_HERE`.
-5. ارفع الملفات على Firebase Hosting أو GitHub Pages.
-6. ادخل `admin.html` بإيميلك واضغط "ضيف الأصناف الجاهزة".
+## تشغيله أونلاين على Firebase (مجاني)
+اسم المشروع: **Matbakh Belhana**، والـ ID: `matbakh-belhana` (لو مأخوذ، غيّره في `.firebaserc` و`.github/workflows/firebase-deploy.yml`).
+
+1. https://console.firebase.google.com > Add project > اكتب `Matbakh Belhana`.
+2. Build > **Firestore Database** > Create database (Production mode).
+3. Build > **Authentication** > Email/Password > Enable، وبعدين Users > Add user (إيميلك وباسورد لوحة التحكم).
+4. Project settings > Your apps > Web (`</>`) > انسخ `firebaseConfig` وحطه في `FIREBASE_CONFIG` جوه `config.js`.
+5. Firestore > Rules: انسخ `firestore.rules` وحط إيميلك مكان `ADMIN_EMAIL_HERE` ودوس Publish.
+6. Project settings > Service accounts > Generate new private key، وحط محتوى الملف كله في GitHub:
+   Settings > Secrets and variables > Actions > New secret باسم `FIREBASE_SERVICE_ACCOUNT`.
+7. أي push بعد كده بيرفع الموقع لوحده على https://matbakh-belhana.web.app
+8. ادخل https://matbakh-belhana.web.app/admin.html بإيميلك ودوس "ضيف الأصناف الجاهزة".
 
 ## اختبار
 ```bash
