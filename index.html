@@ -48,16 +48,16 @@ function menu() {
 
 function openDish(id) {
   const it = items.find(x => x.id === id); let qty = 1;
-  $('#sheet').innerHTML = `<div class="sheet" id="bg"><div role="dialog" aria-label="${esc(it.name)}">
-    ${thumb(it, 'hero')}
-    <div class="line"><h2>${esc(it.name)}</h2><button class="btn ghost small" id="x">إغلاق</button></div>
+  $('#sheet').innerHTML = `<div class="sheet" id="bg"><div role="dialog" aria-label="${esc(it.name)}" class="dish-sheet">
+    ${thumb(it, 'hero')}<button class="close" id="x" aria-label="إغلاق">✕</button>
+    <h2>${esc(it.name)}</h2>
     <p>${esc(it.description)}</p>
     ${it.ingredients ? `<p class="mut"><b>المكونات:</b> ${esc(it.ingredients)}</p>` : ''}
     ${it.weight ? `<p class="mut"><b>الوزن:</b> ${esc(it.weight)}</p>` : ''}
     <span class="tag">${esc(it.type)}${it.prep ? ' · ⏱ يُطلب ' + esc(it.prep) : ''}</span>
     ${it.sizes.length > 1 ? '<h3>اختار الحجم</h3>' : ''}
     ${it.sizes.map((s, i) => `<label class="card size"><span class="row"><input type="radio" name="sz" value="${i}" ${i ? '' : 'checked'}> ${esc(s.label)}</span><span class="num">${money(s.price)}</span></label>`).join('')}
-    <div class="row"><div class="qty"><button id="m" aria-label="أقل">−</button><b id="q" class="num">1</b><button id="p" aria-label="أكتر">+</button></div>
+    <div class="row actions"><div class="qty"><button id="m" aria-label="أقل">−</button><b id="q" class="num">1</b><button id="p" aria-label="أكتر">+</button></div>
     <button class="btn grow" id="add">أضف للسلة</button></div></div></div>`;
   const close = () => $('#sheet').innerHTML = '';
   $('#x').onclick = close; $('#bg').onclick = e => e.target.id === 'bg' && close();
