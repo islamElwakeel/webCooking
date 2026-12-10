@@ -73,3 +73,8 @@ html:has(#sheet .sheet),html:has(#sheet .sheet) body{overflow:hidden}
 /* Keep the bottom menu visible: the sheet stops right above it */
 .nav{z-index:40}
 .sheet{bottom:var(--navh,0px)}
+
+/* Dish details as a full page */
+.dish-page .hero{border-radius:18px;margin-bottom:12px}
+.back{border:0;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;margin-bottom:12px;cursor:pointer}
+.dish-page .actions{bottom:var(--navh,0px)}

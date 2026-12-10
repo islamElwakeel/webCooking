@@ -31,7 +31,7 @@ import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSetti
 
 const $ = s => document.querySelector(s), view = $('#view');
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--navh', e.target.offsetHeight + 'px')).observe($('.nav'));
-let items = [], settings, filter = 'الكل';
+let items = [], settings, filter = 'الكل', fromMenu = false, menuY = 0;
 const thumb = (it, cls = 'thumb') => `<div class="${cls}" style="${it.image ? `background-image:url('${it.image}')` : ''}">${it.image ? '' : '🍲'}</div>`;
 const fromPrice = it => { const p = it.sizes.map(s => s.price).filter(x => x != null && x !== '');
   return p.length ? (it.sizes.length > 1 ? 'من ' : '') + money(Math.min(...p)) : money(null); };
@@ -49,19 +49,20 @@ function menu() {
 
 function openDish(id) {
   const it = items.find(x => x.id === id); let qty = 1;
-  $('#sheet').innerHTML = `<div class="sheet" id="bg"><div role="dialog" aria-label="${esc(it.name)}" class="dish-sheet">
-    ${thumb(it, 'hero')}<button class="close" id="x" aria-label="إغلاق">✕</button>
+  if (!it) return location.hash = '';
+  view.innerHTML = `<div class="dish-page"><button class="back" id="x">→ رجوع</button>
+    ${thumb(it, 'hero')}
     <h2>${esc(it.name)}</h2>
     <p>${esc(it.description)}</p>
-    ${it.ingredients ? `<p class="mut"><b>المكونات:</b> ${esc(it.ingredients)}</p>` : ''}
     ${it.weight ? `<p class="mut"><b>الوزن:</b> ${esc(it.weight)}</p>` : ''}
     <span class="tag">${esc(it.type)}${it.prep ? ' · ⏱ يُطلب ' + esc(it.prep) : ''}</span>
     ${it.sizes.length > 1 ? '<h3>اختار الحجم</h3>' : ''}
     ${it.sizes.map((s, i) => `<label class="card size"><span class="row"><input type="radio" name="sz" value="${i}" ${i ? '' : 'checked'}> ${esc(s.label)}</span><span class="num">${money(s.price)}</span></label>`).join('')}
     <div class="row actions"><div class="qty"><button id="m" aria-label="أقل">−</button><b id="q" class="num">1</b><button id="p" aria-label="أكتر">+</button></div>
-    <button class="btn grow" id="add">أضف للسلة</button></div></div></div>`;
-  const close = () => $('#sheet').innerHTML = '';
-  $('#x').onclick = close; $('#bg').onclick = e => e.target.id === 'bg' && close();
+    <button class="btn grow" id="add">أضف للسلة</button></div></div>`;
+  // Back returns to the menu at the same scroll spot when we came from it.
+  const close = () => fromMenu ? history.back() : location.hash = '';
+  $('#x').onclick = close;
   $('#m').onclick = () => $('#q').textContent = qty = Math.max(1, qty - 1);
   $('#p').onclick = () => $('#q').textContent = ++qty;
   $('#add').onclick = () => {
@@ -146,14 +147,16 @@ function readProfile() {
 
 function route() {
   $('#sheet').innerHTML = '';
-  const v = location.hash.slice(1) || 'menu';
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-  ({ cart: cartView, me }[v] || menu)(); updateCount(); scrollTo(0, 0);
+  const v = location.hash.slice(1) || 'menu', dish = v.startsWith('dish/') && v.slice(5);
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === (dish ? 'menu' : v)));
+  if (dish) { openDish(dish); updateCount(); return scrollTo(0, 0); }
+  ({ cart: cartView, me }[v] || menu)(); updateCount();
+  scrollTo(0, v === 'menu' && fromMenu ? menuY : 0); fromMenu = false;
 }
 view.onclick = e => {
   const f = e.target.closest('[data-f]'), o = e.target.closest('[data-open]'), q = e.target.closest('[data-q]');
   if (f) { filter = f.dataset.f; menu(); }
-  if (o) openDish(o.dataset.open);
+  if (o) { fromMenu = true; menuY = scrollY; location.hash = 'dish/' + o.dataset.open; }
   if (q) { const c = cartTotals(cart.get(), items).rows.map(({ id, size, qty }) => ({ id, size, qty })), r = c[q.dataset.q];
     r.qty += +q.dataset.d; cart.set(c.filter(x => x.qty > 0)); cartView(); updateCount(); }
 };
