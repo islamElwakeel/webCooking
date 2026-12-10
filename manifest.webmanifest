@@ -1,2 +1,2 @@
-{"name":"مطبخ بالهنا","short_name":"بالهنا","start_url":"./index.html","display":"standalone","dir":"rtl","lang":"ar",
- "background_color":"#fbf3ea","theme_color":"#4a2c1d","icons":[{"src":"images/team.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any"}]}
+{"name":"مطبخ بالهنا","short_name":"بالهنا","id":"./index.html","start_url":"./index.html","scope":"./","display":"standalone","dir":"rtl","lang":"ar",
+ "background_color":"#fbf3ea","theme_color":"#4a2c1d","icons":[{"src":"images/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"images/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"images/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

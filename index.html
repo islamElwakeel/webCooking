@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#4a2c1d">
 <title>مطبخ بالهنا</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="images/team.jpg"><link rel="apple-touch-icon" href="images/team.jpg">
+<link rel="icon" href="images/icon-192.png"><link rel="apple-touch-icon" href="images/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بالهنا"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;600&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -31,6 +32,12 @@ import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSetti
 
 const $ = s => document.querySelector(s), view = $('#view');
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--navh', e.target.offsetHeight + 'px')).observe($('.nav'));
+let installEvt = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (!location.hash || location.hash === '#') menu(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+const installBox = () => standalone || !(installEvt || ios) ? '' : `<div class="install"><img src="images/icon-192.png" alt=""><div><b>نزّل تطبيق بالهنا</b><p>${installEvt ? 'افتحه من الشاشة الرئيسية زي أي تطبيق' : 'دوس زرار المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية»'}</p></div>${installEvt ? '<button class="btn" id="inst">تثبيت</button>' : ''}</div>`;
 let items = [], settings, filter = 'الكل', fromMenu = false, menuY = 0;
 const thumb = (it, cls = 'thumb') => `<div class="${cls}" style="${it.image ? `background-image:url('${it.image}')` : ''}">${it.image ? '' : '🍲'}</div>`;
 const fromPrice = it => { const p = it.sizes.map(s => s.price).filter(x => x != null && x !== '');
@@ -42,6 +49,7 @@ function menu() {
   const list = items.filter(x => !x.hidden && (filter === 'الكل' || x.type === filter));
   view.innerHTML = `<div class="brand"><img src="images/team-wide.jpg" alt="ماما وبنتها في المطبخ"><div><h1>مطبخ <b>بالهنا</b> ♥</h1><p>من قلبي لبيتك</p></div></div>
     <div class="perks"><span>🏠 أطباق منزلية</span><span>🥩 لحمة بلدي ١٠٠٪</span><span>🐔 فراخ فريش</span><span>🌿 مكونات طازجة</span><span>♥ مطبخ نظيف</span><span>🍽 للعائلات والعزومات</span></div>
+    ${installBox()}
     <p class="mut">كل الأكل بيتعمل مخصوص ليك، الأطباق بتتطلب قبلها بيوم، والسندوتشات بتجهز خلال ساعتين</p>
     <div class="chips">${['الكل', ...Object.keys(TYPES)].map(t => `<button class="chip ${t === filter ? 'on' : ''}" data-f="${t}">${TYPES[t] || t}</button>`).join('')}</div>
     ${list.map(it => `<button class="card item" data-open="${it.id}">${thumb(it)}<div class="t"><h3>${esc(it.name)}</h3><p>${esc(it.description)}</p><span class="num">${fromPrice(it)}</span></div><span class="plus" aria-hidden="true">+</span></button>`).join('') || '<p class="empty">مفيش أصناف هنا دلوقتي</p>'}`;
@@ -157,6 +165,7 @@ function route() {
 view.onclick = e => {
   const f = e.target.closest('[data-f]'), o = e.target.closest('[data-open]'), q = e.target.closest('[data-q]');
   if (f) { filter = f.dataset.f; menu(); }
+  if (e.target.id === 'inst' && installEvt) { installEvt.prompt(); installEvt.userChoice.then(() => { installEvt = null; menu(); }); }
   if (o) { fromMenu = true; menuY = scrollY; location.hash = 'dish/' + o.dataset.open; }
   if (q) { const c = cartTotals(cart.get(), items).rows.map(({ id, size, qty }) => ({ id, size, qty })), r = c[q.dataset.q];
     r.qty += +q.dataset.d; cart.set(c.filter(x => x.qty > 0)); cartView(); updateCount(); }

@@ -85,3 +85,11 @@ html:has(#sheet .sheet),html:has(#sheet .sheet) body{overflow:hidden}
 .dp-body h3{margin:8px 0 0}
 .dp-body .size{background:var(--card);border:1.5px solid var(--soft);border-radius:16px}
 .dish-page .actions{bottom:var(--navh,0px);margin:8px -18px 0;padding:12px 18px}
+
+/* Add-to-cart bar pinned above the bottom menu */
+.dish-page{padding-bottom:84px}
+.dish-page .actions{position:fixed;left:0;right:0;bottom:var(--navh,0px);margin:0 auto;max-width:560px;z-index:35;box-shadow:0 -4px 14px rgba(74,44,29,.08)}
+.install{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--soft);border-radius:16px;padding:10px 12px}
+.install img{width:44px;height:44px;border-radius:12px}
+.install div{flex:1}.install p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.install .btn{width:auto;padding:8px 16px}
