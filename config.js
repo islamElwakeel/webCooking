@@ -8,7 +8,8 @@ export const WHATSAPP_NUMBER = '201153866521'; // رقم مبدئي بس، بي�
 // املاها من Firebase Console > Project settings > Your apps عشان التطبيق يشتغل أونلاين لكل الناس.
 export const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyB-O03qu6EYclBEen6BGqKEwE0QCJ4ZJkY',
-  authDomain: 'matbakh-belhana.firebaseapp.com',
+  // Same domain as the site so Google sign-in by redirect works on Safari/iPhone.
+  authDomain: 'matbakh-belhana.web.app',
   projectId: 'matbakh-belhana',
   storageBucket: 'matbakh-belhana.firebasestorage.app',
   messagingSenderId: '751880943537',

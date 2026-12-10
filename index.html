@@ -19,7 +19,7 @@
 </nav>
 <div id="sheet"></div>
 <script type="module">
-import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, googleLogin, logout, getProfile, saveProfile } from './app.js';
+import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, googleLogin, googleResult, logout, getProfile, saveProfile } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
 let items = [], settings, filter = 'الكل';
@@ -98,7 +98,8 @@ function authView() {
     <button class="btn dark" id="g">الدخول بحساب Google</button>
     <p class="err" id="er"></p>
     <button class="btn red" id="clr">امسح السلة</button>`;
-  $('#g').onclick = () => { $('#er').textContent = ''; googleLogin().catch(e => { $('#er').textContent = e.message; }); };
+  $('#g').onclick = () => { $('#er').textContent = ''; $('#g').disabled = true; $('#g').textContent = 'جاري فتح جوجل…';
+    googleLogin().catch(e => { $('#er').textContent = e.message; $('#g').disabled = false; $('#g').textContent = 'الدخول بحساب Google'; }); };
   $('#clr').onclick = () => { cart.set([]); updateCount(); toast('السلة اتمسحت'); };
 }
 
@@ -135,6 +136,7 @@ view.onclick = e => {
 };
 addEventListener('hashchange', route);
 view.innerHTML = '<p class="empty">جاري التحميل…</p>';
+if (!DEMO) googleResult().catch(e => toast(e.message));
 onUser(async u => {
   user = u;
   if (u) { try { const p = await getProfile(u.uid); if (p.name) ls.set('me', p); } catch (e) { console.error(e); } }

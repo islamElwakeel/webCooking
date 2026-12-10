@@ -71,7 +71,7 @@ export async function onUser(cb) {
 // Turn Firebase auth error codes into a message the customer understands.
 const AUTH_ERRORS = {
   'auth/invalid-credential': 'الإيميل أو الباسورد غلط', 'auth/wrong-password': 'الإيميل أو الباسورد غلط',
-  'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرّب تاني', 'auth/popup-closed-by-user': 'الدخول بجوجل اتلغى', 'auth/popup-blocked': 'المتصفح منع نافذة جوجل، اسمح بالنوافذ المنبثقة وجرّب تاني',
+  'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرّب تاني', 'auth/unauthorized-domain': 'الدخول بجوجل مش متظبط على الموقع ده لسه',
   'auth/operation-not-allowed': 'الطريقة دي مش متفعّلة لسه',
 };
 const authCall = fn => async (...args) => {
@@ -80,7 +80,9 @@ const authCall = fn => async (...args) => {
   catch (e) { throw new Error(AUTH_ERRORS[e.code] || 'حصلت مشكلة، جرّب تاني'); }
 };
 export const login = authCall((auth, a, email, pass) => auth.signInWithEmailAndPassword(a, email, pass));
-export const googleLogin = authCall((auth, a) => auth.signInWithPopup(a, new auth.GoogleAuthProvider()));
+// Redirect, not popup: popups hang on many phones (iPhone, in-app browsers).
+export const googleLogin = authCall((auth, a) => auth.signInWithRedirect(a, new auth.GoogleAuthProvider()));
+export const googleResult = authCall((auth, a) => auth.getRedirectResult(a));
 export const logout = authCall((auth, a) => auth.signOut(a));
 
 // Customer profile: users/{uid} = { name, phone, address }
