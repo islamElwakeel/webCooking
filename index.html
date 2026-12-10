@@ -100,7 +100,7 @@ function cartView() {
 
 let user = null;
 function authView() {
-  view.innerHTML = `<h1>حسابي</h1><p class="mut">الحساب اختياري. لو دخلت بجوجل، اسمك وعنوانك هيتحفظوا وتلاقيهم من أي موبايل.</p>
+  view.innerHTML = `<h1>حسابي</h1>
     <button class="btn dark" id="g">الدخول بحساب Google</button>
     <p class="err" id="er"></p>`;
   $('#g').onclick = () => { $('#er').textContent = ''; $('#g').disabled = true; $('#g').textContent = 'جاري فتح جوجل…';
