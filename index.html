@@ -19,7 +19,7 @@
 </nav>
 <div id="sheet"></div>
 <script type="module">
-import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, login, signUp, googleLogin, resetPassword, logout, getProfile, saveProfile } from './app.js';
+import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, googleLogin, logout, getProfile, saveProfile } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
 let items = [], settings, filter = 'الكل';
@@ -94,23 +94,11 @@ function cartView() {
 
 let user = null;
 function authView() {
-  view.innerHTML = `<h1>حسابي</h1><p class="mut">الحساب اختياري. لو عملت حساب، اسمك وعنوانك هيتحفظوا وتلاقيهم من أي موبايل.</p>
-    <button class="btn ghost" id="g">الدخول بحساب Google</button>
-    <form id="af" class="card" style="padding:14px;display:grid;gap:10px">
-      <label class="f">الإيميل<input id="em" type="email" required autocomplete="email" dir="ltr"></label>
-      <label class="f">الباسورد<input id="pw" type="password" required minlength="6" autocomplete="current-password" dir="ltr"></label>
-      <p class="err" id="er"></p>
-      <div class="row"><button class="btn dark grow" value="in">دخول</button><button class="btn grow" value="up">حساب جديد</button></div>
-      <button type="button" class="btn ghost small" id="fp">نسيت الباسورد؟</button>
-    </form>
+  view.innerHTML = `<h1>حسابي</h1><p class="mut">الحساب اختياري. لو دخلت بجوجل، اسمك وعنوانك هيتحفظوا وتلاقيهم من أي موبايل.</p>
+    <button class="btn dark" id="g">الدخول بحساب Google</button>
+    <p class="err" id="er"></p>
     <button class="btn red" id="clr">امسح السلة</button>`;
-  const err = e => $('#er').textContent = e.message;
-  $('#g').onclick = () => googleLogin().catch(e => { $('#er').textContent = e.message; });
-  $('#af').onsubmit = e => { e.preventDefault(); $('#er').textContent = '';
-    (e.submitter?.value === 'up' ? signUp : login)($('#em').value.trim(), $('#pw').value).catch(err); };
-  $('#fp').onclick = () => { const em = $('#em').value.trim();
-    if (!em) return $('#er').textContent = 'اكتب إيميلك الأول';
-    resetPassword(em).then(() => toast('بعتنالك رسالة على الإيميل'), err); };
+  $('#g').onclick = () => { $('#er').textContent = ''; googleLogin().catch(e => { $('#er').textContent = e.message; }); };
   $('#clr').onclick = () => { cart.set([]); updateCount(); toast('السلة اتمسحت'); };
 }
 

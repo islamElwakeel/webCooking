@@ -71,9 +71,7 @@ export async function onUser(cb) {
 // Turn Firebase auth error codes into a message the customer understands.
 const AUTH_ERRORS = {
   'auth/invalid-credential': 'الإيميل أو الباسورد غلط', 'auth/wrong-password': 'الإيميل أو الباسورد غلط',
-  'auth/user-not-found': 'مفيش حساب بالإيميل ده', 'auth/email-already-in-use': 'الإيميل ده عنده حساب بالفعل، ادخل بيه',
-  'auth/weak-password': 'الباسورد لازم يكون ٦ حروف أو أرقام على الأقل', 'auth/invalid-email': 'الإيميل مكتوب غلط',
-  'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرّب تاني', 'auth/popup-closed-by-user': 'الدخول بجوجل اتلغى',
+  'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرّب تاني', 'auth/popup-closed-by-user': 'الدخول بجوجل اتلغى', 'auth/popup-blocked': 'المتصفح منع نافذة جوجل، اسمح بالنوافذ المنبثقة وجرّب تاني',
   'auth/operation-not-allowed': 'الطريقة دي مش متفعّلة لسه',
 };
 const authCall = fn => async (...args) => {
@@ -82,9 +80,7 @@ const authCall = fn => async (...args) => {
   catch (e) { throw new Error(AUTH_ERRORS[e.code] || 'حصلت مشكلة، جرّب تاني'); }
 };
 export const login = authCall((auth, a, email, pass) => auth.signInWithEmailAndPassword(a, email, pass));
-export const signUp = authCall((auth, a, email, pass) => auth.createUserWithEmailAndPassword(a, email, pass));
 export const googleLogin = authCall((auth, a) => auth.signInWithPopup(a, new auth.GoogleAuthProvider()));
-export const resetPassword = authCall((auth, a, email) => auth.sendPasswordResetEmail(a, email));
 export const logout = authCall((auth, a) => auth.signOut(a));
 
 // Customer profile: users/{uid} = { name, phone, address }
