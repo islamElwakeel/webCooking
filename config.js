@@ -4,4 +4,11 @@ export const WHATSAPP_NUMBER = '201153866521'; // رقم مبدئي بس، بي�
 
 // سيبها فاضية = وضع تجربة (البيانات بتتحفظ على الجهاز ده بس).
 // املاها من Firebase Console > Project settings > Your apps عشان التطبيق يشتغل أونلاين لكل الناس.
-export const FIREBASE_CONFIG = null;
+export const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyB-O03qu6EYclBEen6BGqKEwE0QCJ4ZJkY',
+  authDomain: 'matbakh-belhana.firebaseapp.com',
+  projectId: 'matbakh-belhana',
+  storageBucket: 'matbakh-belhana.firebasestorage.app',
+  messagingSenderId: '751880943537',
+  appId: '1:751880943537:web:73bca66c3e7a95ffaf2f90',
+};
