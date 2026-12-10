@@ -156,3 +156,16 @@ export function resizeImage(file, max = 700) {
     img.src = URL.createObjectURL(file);
   });
 }
+
+// iPhone Safari ignores overflow:hidden for touch scrolling, so pin the page while a sheet (#sheet) is open.
+if (typeof document !== 'undefined') (() => {
+  const host = document.getElementById('sheet'); if (!host) return;
+  let y = 0, locked = false;
+  new MutationObserver(() => {
+    const open = !!host.querySelector('.sheet'), b = document.body.style;
+    if (open && !locked) { y = scrollY; Object.assign(b, { position: 'fixed', top: -y + 'px', left: '0', right: '0' }); locked = true; }
+    if (!open && locked) { Object.assign(b, { position: '', top: '', left: '', right: '' }); scrollTo(0, y); locked = false; }
+  }).observe(host, { childList: true, subtree: true });
+  // Dragging the dark backdrop shouldn't move anything.
+  host.addEventListener('touchmove', e => { if (e.target.classList?.contains('sheet')) e.preventDefault(); }, { passive: false });
+})();
