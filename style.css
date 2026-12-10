@@ -51,9 +51,9 @@ textarea{min-height:70px;resize:vertical}
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}}
 .size>.row{flex:1}
 
-.brand{display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;color:#fff;
+.brand{display:grid;gap:10px;padding:0 0 14px;overflow:hidden;text-align:center;border-radius:20px;color:#fff;
   background:linear-gradient(135deg,#5a3624,#3e2416);box-shadow:0 6px 18px rgba(74,44,29,.25)}
-.brand img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}
+.brand img{width:100%;aspect-ratio:934/768;object-fit:cover;display:block}
 .brand h1{font-size:30px;line-height:1.1}.brand h1 b{color:#ff9cc0}
 .brand p{font-size:14px;opacity:.9}
 .perks{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.perks span{background:var(--card);border:1px solid var(--soft);border-radius:99px;padding:4px 10px}

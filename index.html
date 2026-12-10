@@ -39,7 +39,7 @@ const updateCount = () => { const n = cart.get().reduce((a, l) => a + l.qty, 0);
 
 function menu() {
   const list = items.filter(x => !x.hidden && (filter === 'الكل' || x.type === filter));
-  view.innerHTML = `<div class="brand"><img src="images/team.jpg" alt=""><div><h1>مطبخ <b>بالهنا</b> ♥</h1><p>من قلبي لبيتك</p></div></div>
+  view.innerHTML = `<div class="brand"><img src="images/team-wide.jpg" alt="ماما وبنتها في المطبخ"><div><h1>مطبخ <b>بالهنا</b> ♥</h1><p>من قلبي لبيتك</p></div></div>
     <div class="perks"><span>🏠 أطباق منزلية</span><span>🥩 لحمة بلدي ١٠٠٪</span><span>🐔 فراخ فريش</span><span>🌿 مكونات طازجة</span><span>♥ مطبخ نظيف</span><span>🍽 للعائلات والعزومات</span></div>
     <p class="mut">كل الأكل بيتعمل مخصوص ليك، الأطباق بتتطلب قبلها بيوم، والسندوتشات بتجهز خلال ساعتين</p>
     <div class="chips">${['الكل', ...Object.keys(TYPES)].map(t => `<button class="chip ${t === filter ? 'on' : ''}" data-f="${t}">${TYPES[t] || t}</button>`).join('')}</div>
