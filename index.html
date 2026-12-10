@@ -11,14 +11,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page" id="view"></main>
+<main class="page" id="view"><p class="empty">جاري التحميل…</p></main>
 <nav class="nav">
   <a href="#" data-v="menu"><i>🏠</i>المنيو</a>
   <a href="#cart" data-v="cart"><i>🛒</i>السلة<span class="badge" id="count" hidden></span></a>
   <a href="#me" data-v="me"><i>👤</i>حسابي</a>
 </nav>
 <div id="sheet"></div>
+<script>
+// If the app code fails to start (e.g. a phone mixed old and new files), don't leave a blank page.
+setTimeout(function () {
+  if (window.appReady) return;
+  document.getElementById('view').innerHTML = '<p class="empty">الصفحة مااتحملتش كويس.</p><button class="btn dark" onclick="location.reload()">حدّث الصفحة</button><p class="mut" style="text-align:center">لو فضلت كده، اقفل التاب وافتح الموقع من جديد.</p>';
+}, 8000);
+</script>
 <script type="module">
+window.appReady = true;
 import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, googleLogin, googleResult, logout, getProfile, saveProfile } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');

@@ -11,9 +11,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body style="padding-bottom:0">
-<main class="page" id="view"></main>
+<main class="page" id="view"><p class="empty">جاري التحميل…</p></main>
 <div id="sheet"></div>
+<script>
+// If the app code fails to start (e.g. a phone mixed old and new files), don't leave a blank page.
+setTimeout(function () {
+  if (window.appReady) return;
+  document.getElementById('view').innerHTML = '<p class="empty">الصفحة مااتحملتش كويس.</p><button class="btn dark" onclick="location.reload()">حدّث الصفحة</button><p class="mut" style="text-align:center">لو فضلت كده، اقفل التاب وافتح الموقع من جديد.</p>';
+}, 8000);
+</script>
 <script type="module">
+window.appReady = true;
 import { TYPES, DEMO, listItems, saveItem, deleteItem, seedFirebase, onUser, isAdmin, login, logout, resizeImage, money, esc, getSettings, saveSettings, normalizePhone } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
