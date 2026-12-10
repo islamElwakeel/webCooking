@@ -50,7 +50,7 @@ function menu() {
 function openDish(id) {
   const it = items.find(x => x.id === id); let qty = 1;
   if (!it) return location.hash = '';
-  view.innerHTML = `<div class="dish-page"><div class="dp-top">${thumb(it, 'hero')}<button class="back" id="x" aria-label="رجوع">→</button></div>
+  view.innerHTML = `<div class="dish-page"><div class="dp-top">${thumb(it, 'hero')}<button class="back" id="x" aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>رجوع</button></div>
     <div class="dp-body">
     <h2>${esc(it.name)}</h2>
     <div class="num dp-price">${fromPrice(it)}</div>
