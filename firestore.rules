@@ -1,11 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // أي حد يقرا المنيو، والتعديل لحساب صاحبة المطبخ بس
-    match /{col}/{id} {
-      // items = الأصناف، settings = رقم الواتساب
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.token.email == 'olfatadel1999@gmail.com';
-    }
+    function isAdmin() { return request.auth != null && request.auth.token.email.lower() == 'olfatadel1999@gmail.com'; }
+    // الأصناف ورقم الواتساب: أي حد يقرا، وصاحبة المطبخ بس تعدّل
+    match /items/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    // بيانات كل زبون: هو بس اللي يشوفها ويعدّلها
+    match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
   }
 }

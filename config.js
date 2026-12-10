@@ -1,5 +1,7 @@
 // غيّر البيانات دي بس
 export const KITCHEN_NAME = 'مطبخ بالهنا';
+// الإيميل الوحيد اللي يقدر يدخل لوحة التحكم (لازم يطابق firestore.rules)
+export const ADMIN_EMAIL = 'olfatadel1999@gmail.com';
 export const WHATSAPP_NUMBER = '201153866521'; // رقم مبدئي بس، بيتغير من لوحة التحكم
 
 // سيبها فاضية = وضع تجربة (البيانات بتتحفظ على الجهاز ده بس).

@@ -15,11 +15,11 @@
 <nav class="nav">
   <a href="#" data-v="menu"><i>🏠</i>المنيو</a>
   <a href="#cart" data-v="cart"><i>🛒</i>السلة<span class="badge" id="count" hidden></span></a>
-  <a href="#me" data-v="me"><i>👤</i>بياناتي</a>
+  <a href="#me" data-v="me"><i>👤</i>حسابي</a>
 </nav>
 <div id="sheet"></div>
 <script type="module">
-import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls } from './app.js';
+import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, DEMO, onUser, login, signUp, googleLogin, resetPassword, logout, getProfile, saveProfile } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
 let items = [], settings, filter = 'الكل';
@@ -85,21 +85,51 @@ function cartView() {
   $('#f').onsubmit = e => {
     e.preventDefault();
     const c = Object.fromEntries(['name', 'phone', 'address', 'date', 'notes'].map(k => [k, $('#' + k).value.trim()]));
-    ls.set('me', $('#save').checked ? { name: c.name, phone: c.phone, address: c.address } : {});
+    const p = { name: c.name, phone: c.phone, address: c.address };
+    ls.set('me', $('#save').checked ? p : {});
+    if (user && $('#save').checked) saveProfile(user.uid, p).catch(console.error);
     location.href = whatsappUrl(settings.whatsapp, orderMessage(cartTotals(cart.get(), items), c));
   };
 }
 
+let user = null;
+function authView() {
+  view.innerHTML = `<h1>حسابي</h1><p class="mut">الحساب اختياري. لو عملت حساب، اسمك وعنوانك هيتحفظوا وتلاقيهم من أي موبايل.</p>
+    <button class="btn ghost" id="g">الدخول بحساب Google</button>
+    <form id="af" class="card" style="padding:14px;display:grid;gap:10px">
+      <label class="f">الإيميل<input id="em" type="email" required autocomplete="email" dir="ltr"></label>
+      <label class="f">الباسورد<input id="pw" type="password" required minlength="6" autocomplete="current-password" dir="ltr"></label>
+      <p class="err" id="er"></p>
+      <div class="row"><button class="btn dark grow" value="in">دخول</button><button class="btn grow" value="up">حساب جديد</button></div>
+      <button type="button" class="btn ghost small" id="fp">نسيت الباسورد؟</button>
+    </form>
+    <button class="btn red" id="clr">امسح السلة</button>`;
+  const err = e => $('#er').textContent = e.message;
+  $('#g').onclick = () => googleLogin().catch(e => { $('#er').textContent = e.message; });
+  $('#af').onsubmit = e => { e.preventDefault(); $('#er').textContent = '';
+    (e.submitter?.value === 'up' ? signUp : login)($('#em').value.trim(), $('#pw').value).catch(err); };
+  $('#fp').onclick = () => { const em = $('#em').value.trim();
+    if (!em) return $('#er').textContent = 'اكتب إيميلك الأول';
+    resetPassword(em).then(() => toast('بعتنالك رسالة على الإيميل'), err); };
+  $('#clr').onclick = () => { cart.set([]); updateCount(); toast('السلة اتمسحت'); };
+}
+
 function me() {
+  if (!DEMO && !user) return authView();
   const m = ls.get('me', {});
-  view.innerHTML = `<h1>بياناتي</h1><p class="mut">بياناتك بتتحفظ على الموبايل ده بس، عشان متكتبهاش كل مرة.</p>
+  view.innerHTML = `<h1>بياناتي</h1><p class="mut">${user ? `داخل بـ <span dir="ltr">${esc(user.email || '')}</span>. بياناتك محفوظة في حسابك.` : 'بياناتك بتتحفظ على الموبايل ده بس، عشان متكتبهاش كل مرة.'}</p>
     <form id="f" class="card" style="padding:14px;display:grid;gap:10px">
       <label class="f">الاسم<input id="name" autocomplete="name" value="${esc(m.name)}"></label>
       <label class="f">رقم الموبايل<input id="phone" type="tel" autocomplete="tel" value="${esc(m.phone)}"></label>
       <label class="f">العنوان<textarea id="address">${esc(m.address)}</textarea></label>
       <button class="btn dark">احفظ</button></form>
+    ${user ? '<button class="btn ghost" id="out">خروج</button>' : ''}
     <button class="btn red" id="clr">امسح السلة</button>`;
-  $('#f').onsubmit = e => { e.preventDefault(); ls.set('me', { name: $('#name').value, phone: $('#phone').value, address: $('#address').value }); toast('اتحفظ'); };
+  $('#f').onsubmit = async e => { e.preventDefault();
+    const p = { name: $('#name').value.trim(), phone: $('#phone').value.trim(), address: $('#address').value.trim() };
+    ls.set('me', p);
+    try { if (user) await saveProfile(user.uid, p); toast('اتحفظ'); } catch { toast('الحفظ فشل، جرّب تاني'); } };
+  if (user) $('#out').onclick = () => logout().then(() => { ls.set('me', {}); });
   $('#clr').onclick = () => { cart.set([]); updateCount(); toast('السلة اتمسحت'); };
 }
 
@@ -117,6 +147,11 @@ view.onclick = e => {
 };
 addEventListener('hashchange', route);
 view.innerHTML = '<p class="empty">جاري التحميل…</p>';
+onUser(async u => {
+  user = u;
+  if (u) { try { const p = await getProfile(u.uid); if (p.name) ls.set('me', p); } catch (e) { console.error(e); } }
+  if (items.length && ['me', 'cart'].includes(location.hash.slice(1))) route();
+});
 try { [items, settings] = await Promise.all([listItems(), getSettings()]); route(); }
 catch (e) { view.innerHTML = '<p class="empty">مقدرناش نحمّل المنيو. اتأكد من النت وجرّب تاني.</p>'; console.error(e); }
 </script>

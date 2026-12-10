@@ -14,7 +14,7 @@
 <main class="page" id="view"></main>
 <div id="sheet"></div>
 <script type="module">
-import { TYPES, DEMO, listItems, saveItem, deleteItem, seedFirebase, onAdmin, login, logout, resizeImage, money, esc, getSettings, saveSettings, normalizePhone } from './app.js';
+import { TYPES, DEMO, listItems, saveItem, deleteItem, seedFirebase, onUser, isAdmin, login, logout, resizeImage, money, esc, getSettings, saveSettings, normalizePhone } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
 let items = [], settings;
@@ -26,7 +26,7 @@ function loginView() {
     <label class="f">الباسورد<input id="pw" type="password" required autocomplete="current-password"></label>
     <p class="err" id="er"></p><button class="btn dark">دخول</button></form>`;
   $('#f').onsubmit = async e => { e.preventDefault();
-    try { await login($('#em').value, $('#pw').value); } catch { $('#er').textContent = 'الإيميل أو الباسورد غلط'; } };
+    try { await login($('#em').value, $('#pw').value); } catch (err) { $('#er').textContent = err.message; } };
 }
 
 async function list() {
@@ -110,7 +110,14 @@ function form(it = { name: '', type: 'طبق', description: '', ingredients: '',
   };
 }
 
-onAdmin(ok => ok ? list().catch(e => { view.innerHTML = '<p class="empty">مقدرناش نحمّل الأصناف.</p>'; console.error(e); }) : loginView());
+onUser(u => {
+  if (!DEMO && !u) return loginView();
+  if (!DEMO && !isAdmin(u)) {
+    view.innerHTML = `<h1>لوحة التحكم</h1><p class="note">الحساب ده (${esc(u.email || '')}) مش حساب صاحبة المطبخ.</p><button class="btn dark" id="out">خروج وادخل بحساب تاني</button>`;
+    return $('#out').onclick = logout;
+  }
+  list().catch(e => { view.innerHTML = '<p class="empty">مقدرناش نحمّل الأصناف.</p>'; console.error(e); });
+});
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { FIREBASE_CONFIG, WHATSAPP_NUMBER, KITCHEN_NAME } from './config.js';
+import { FIREBASE_CONFIG, WHATSAPP_NUMBER, KITCHEN_NAME, ADMIN_EMAIL } from './config.js';
 export { KITCHEN_NAME };
 // item type -> menu section name
 export const TYPES = { 'طبق': 'أطباق', 'طاجن': 'طواجن', 'صينية': 'صواني', 'سندوتش': 'ع الماشي', 'سلطة': 'سلطات ومقبلات' };
@@ -61,14 +61,42 @@ export async function seedFirebase() {
   for (const [i, x] of SEED.entries()) await saveItem({ ...x, order: i });
 }
 
-// ---- Admin login (Firebase email/password). Demo mode has no login. ----
-export async function onAdmin(cb) {
-  if (DEMO) return cb(true);
+// ---- Accounts (Firebase Auth). Demo mode has no accounts. ----
+export const isAdmin = u => !!u?.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+export async function onUser(cb) {
+  if (DEMO) return cb(null);
   const { auth, a } = await firebase();
-  auth.onAuthStateChanged(a, u => cb(!!u));
+  auth.onAuthStateChanged(a, cb);
 }
-export async function login(email, pass) { const { auth, a } = await firebase(); await auth.signInWithEmailAndPassword(a, email, pass); }
-export async function logout() { const { auth, a } = await firebase(); await auth.signOut(a); }
+// Turn Firebase auth error codes into a message the customer understands.
+const AUTH_ERRORS = {
+  'auth/invalid-credential': 'الإيميل أو الباسورد غلط', 'auth/wrong-password': 'الإيميل أو الباسورد غلط',
+  'auth/user-not-found': 'مفيش حساب بالإيميل ده', 'auth/email-already-in-use': 'الإيميل ده عنده حساب بالفعل، ادخل بيه',
+  'auth/weak-password': 'الباسورد لازم يكون ٦ حروف أو أرقام على الأقل', 'auth/invalid-email': 'الإيميل مكتوب غلط',
+  'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرّب تاني', 'auth/popup-closed-by-user': 'الدخول بجوجل اتلغى',
+  'auth/operation-not-allowed': 'الطريقة دي مش متفعّلة لسه',
+};
+const authCall = fn => async (...args) => {
+  const { auth, a } = await firebase();
+  try { return await fn(auth, a, ...args); }
+  catch (e) { throw new Error(AUTH_ERRORS[e.code] || 'حصلت مشكلة، جرّب تاني'); }
+};
+export const login = authCall((auth, a, email, pass) => auth.signInWithEmailAndPassword(a, email, pass));
+export const signUp = authCall((auth, a, email, pass) => auth.createUserWithEmailAndPassword(a, email, pass));
+export const googleLogin = authCall((auth, a) => auth.signInWithPopup(a, new auth.GoogleAuthProvider()));
+export const resetPassword = authCall((auth, a, email) => auth.sendPasswordResetEmail(a, email));
+export const logout = authCall((auth, a) => auth.signOut(a));
+
+// Customer profile: users/{uid} = { name, phone, address }
+export async function getProfile(uid) {
+  const { fs, db } = await firebase();
+  const d = await fs.getDoc(fs.doc(db, 'users', uid));
+  return d.exists() ? d.data() : {};
+}
+export async function saveProfile(uid, p) {
+  const { fs, db } = await firebase();
+  await fs.setDoc(fs.doc(db, 'users', uid), p);
+}
 
 // ---- Cart ----
 export const cart = { get: () => ls.get('cart', []), set: c => ls.set('cart', c) };
