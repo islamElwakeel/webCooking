@@ -30,6 +30,7 @@ window.appReady = true;
 import { TYPES, listItems, cart, cartTotals, orderMessage, whatsappUrl, getSettings, money, esc, ls, normalizePhone, DEMO, onUser, googleLogin, googleResult, logout, getProfile, saveProfile } from './app.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--navh', e.target.offsetHeight + 'px')).observe($('.nav'));
 let items = [], settings, filter = 'الكل';
 const thumb = (it, cls = 'thumb') => `<div class="${cls}" style="${it.image ? `background-image:url('${it.image}')` : ''}">${it.image ? '' : '🍲'}</div>`;
 const fromPrice = it => { const p = it.sizes.map(s => s.price).filter(x => x != null && x !== '');
