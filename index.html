@@ -50,16 +50,17 @@ function menu() {
 function openDish(id) {
   const it = items.find(x => x.id === id); let qty = 1;
   if (!it) return location.hash = '';
-  view.innerHTML = `<div class="dish-page"><button class="back" id="x">→ رجوع</button>
-    ${thumb(it, 'hero')}
+  view.innerHTML = `<div class="dish-page"><div class="dp-top">${thumb(it, 'hero')}<button class="back" id="x" aria-label="رجوع">→</button></div>
+    <div class="dp-body">
     <h2>${esc(it.name)}</h2>
-    <p>${esc(it.description)}</p>
+    <div class="num dp-price">${fromPrice(it)}</div>
+    <p class="dp-desc">${esc(it.description)}</p>
     ${it.weight ? `<p class="mut"><b>الوزن:</b> ${esc(it.weight)}</p>` : ''}
     <span class="tag">${esc(it.type)}${it.prep ? ' · ⏱ يُطلب ' + esc(it.prep) : ''}</span>
     ${it.sizes.length > 1 ? '<h3>اختار الحجم</h3>' : ''}
     ${it.sizes.map((s, i) => `<label class="card size"><span class="row"><input type="radio" name="sz" value="${i}" ${i ? '' : 'checked'}> ${esc(s.label)}</span><span class="num">${money(s.price)}</span></label>`).join('')}
     <div class="row actions"><div class="qty"><button id="m" aria-label="أقل">−</button><b id="q" class="num">1</b><button id="p" aria-label="أكتر">+</button></div>
-    <button class="btn grow" id="add">أضف للسلة</button></div></div>`;
+    <button class="btn grow" id="add">أضف للسلة</button></div></div></div>`;
   // Back returns to the menu at the same scroll spot when we came from it.
   const close = () => fromMenu ? history.back() : location.hash = '';
   $('#x').onclick = close;
