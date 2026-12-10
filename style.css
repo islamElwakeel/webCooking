@@ -67,5 +67,5 @@ html:has(#sheet .sheet),html:has(#sheet .sheet) body{overflow:hidden}
 .sheet{background:rgba(40,20,12,.6)}
 .dish-sheet{position:relative;padding-bottom:0!important}
 .dish-sheet .hero{border-radius:22px 22px 0 0}
-.close{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center}
+.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center}
 .actions{position:sticky;bottom:0;background:var(--bg);margin:0 -16px;padding:12px 16px max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--soft)}
