@@ -29,8 +29,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .nav a{color:var(--ink);opacity:.55;text-decoration:none;display:grid;justify-items:center;font-size:12px;gap:1px;position:relative}
 .nav a.on{opacity:1;font-weight:700}.nav i{font-style:normal;font-size:20px}
 .badge{position:absolute;top:-4px;left:-8px;background:var(--acc);color:#fff;border-radius:99px;font-size:10px;padding:0 6px;font-weight:700}
-.sheet{position:fixed;inset:0;background:rgba(60,30,20,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;
+.sheet{position:fixed;inset:0;overscroll-behavior:contain;background:rgba(60,30,20,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{overscroll-behavior:contain;background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;
   padding:0 max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
 .hero{height:220px;margin:0 -16px;background:var(--soft) center/cover;display:grid;place-items:center;font-size:70px}
 .size{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;cursor:pointer}
@@ -48,7 +48,7 @@ textarea{min-height:70px;resize:vertical}
 .err{color:var(--danger);font-size:13px}
 .note{background:#fde3ea;color:#7a1f3d;border-radius:12px;padding:10px 12px;font-size:13px}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:99px;z-index:20;font-size:14px}
-@media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}}
+@media (prefers-reduced-motion:no-preference){.sheet>div{overscroll-behavior:contain;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}}
 .size>.row{flex:1}
 
 .brand{display:grid;gap:10px;padding:0 0 14px;overflow:hidden;text-align:center;border-radius:20px;color:#fff;
@@ -58,3 +58,7 @@ textarea{min-height:70px;resize:vertical}
 .brand p{font-size:14px;opacity:.9}
 .perks{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.perks span{background:var(--card);border:1px solid var(--soft);border-radius:99px;padding:4px 10px}
 .size>.row{display:block}.size input{width:auto;margin-inline-end:8px;vertical-align:middle}
+
+/* Freeze the page behind an open dish/form sheet */
+html:has(#sheet .sheet),html:has(#sheet .sheet) body{overflow:hidden}
+.sheet{z-index:30}

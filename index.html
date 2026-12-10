@@ -144,6 +144,7 @@ function readProfile() {
 }
 
 function route() {
+  $('#sheet').innerHTML = '';
   const v = location.hash.slice(1) || 'menu';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   ({ cart: cartView, me }[v] || menu)(); updateCount(); scrollTo(0, 0);
