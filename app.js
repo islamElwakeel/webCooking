@@ -116,7 +116,7 @@ export function orderMessage({ rows, total, unpriced }, c) {
     `${i + 1}. ${r.name} (${r.sizeLabel}) × ${r.qty} = ${r.price == null ? 'السعر يتحدد' : money(r.price * r.qty)}`);
   return [`طلب جديد من ${KITCHEN_NAME}`, '', ...lines, '',
     `الإجمالي: ${money(total)}${unpriced ? ' + أصناف سعرها يتحدد' : ''}`, '',
-    `الاسم: ${c.name}`, `الموبايل: ${c.phone}`, `العنوان: ${c.address}`,
+    `الاسم: ${c.name}`, `الموبايل: ${c.phone}`, c.phone2 ? `رقم احتياطي: ${c.phone2}` : '', `العنوان: ${c.address}`,
     c.date ? `يوم التسليم: ${c.date}` : '', c.notes ? `ملاحظات: ${c.notes}` : ''].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trim();
 }
 export const whatsappUrl = (number, text) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
